@@ -1,0 +1,3 @@
+Eto testovyy fayl dlya shifratora.
+Vtoraya stroka dlya proverki.
+XOR shifrovanie s klyuchom.
