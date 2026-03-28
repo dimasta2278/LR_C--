@@ -1,0 +1,14 @@
+[
+  {
+    "key": "f5",
+    "command": "debug.startDebugging",
+    "when": "!inDebugMode",
+    "args": { "name": "Запуск (F5)" }
+  },
+  {
+    "key": "ctrl+f5",
+    "command": "debug.startDebugging",
+    "when": "!inDebugMode",
+    "args": { "name": "Отладка (Ctrl+F5)" }
+  }
+]

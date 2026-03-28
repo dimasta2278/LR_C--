@@ -1,0 +1,57 @@
+#include <iostream>
+#include <iomanip>   // для setw
+#include <cstdlib>
+using namespace std;
+
+// Макрос для вывода информации об указателе ptr
+#define PR(ptr) \
+    cout << "ptr = " << setw(8) << (void*)ptr \
+         << ", *ptr = " << setw(6) << *ptr \
+         << ", &ptr = " << setw(8) << (void*)&ptr << endl;
+
+int main() {    system("chcp 65001 > nul");  // Установить UTF-8 в консоль Windows
+        // Работа с массивом int
+    int mas_int[] = {100, 200, 300};
+    int* ptr1 = mas_int;        // указатель на первый элемент
+    int* ptr2 = &mas_int[2];    // указатель на третий элемент
+
+    cout << "=== Массив int ===" << endl;
+    PR(ptr1);
+    ptr1++;                     // сдвиг на один int (4 байта)
+    PR(ptr1);
+    PR(ptr2);
+    ++ptr2;                     // сдвиг на один int
+    cout << "ptr2 - ptr1 = " << (ptr2 - ptr1) << endl;  // разность индексов
+    cout << endl;
+
+    // Работа с массивом double
+    double mas_dbl[] = {1.1, 2.2, 3.3};
+    double* dptr1 = mas_dbl;
+    double* dptr2 = &mas_dbl[2];
+
+    cout << "=== Массив double ===" << endl;
+    cout << "dptr1 = " << dptr1 << ", *dptr1 = " << *dptr1 << endl;
+    dptr1++;
+    cout << "After dptr1++: dptr1 = " << dptr1 << ", *dptr1 = " << *dptr1 << endl;  // После увеличения
+    cout << "dptr2 = " << dptr2 << ", *dptr2 = " << *dptr2 << endl;
+    ++dptr2;
+    cout << "After ++dptr2: dptr2 = " << dptr2 << ", *dptr2 = " << *dptr2 << endl;  // После увеличения
+    cout << "Pointer difference: " << (dptr2 - dptr1) << " elements" << endl;
+    cout << endl;
+
+    // Работа с массивом char
+    char mas_char[] = {'A', 'B', 'C'};
+    char* cptr1 = mas_char;
+    char* cptr2 = &mas_char[2];
+
+    cout << "=== Массив char ===" << endl;
+    cout << "cptr1 = " << (void*)cptr1 << ", *cptr1 = " << *cptr1 << endl;
+    cptr1++;
+    cout << "After cptr1++: cptr1 = " << (void*)cptr1 << ", *cptr1 = " << *cptr1 << endl;  // После увеличения
+    cout << "cptr2 = " << (void*)cptr2 << ", *cptr2 = " << *cptr2 << endl;
+    ++cptr2;
+    cout << "After ++cptr2: cptr2 = " << (void*)cptr2 << ", *cptr2 = " << *cptr2 << endl;  // После увеличения
+    cout << "Pointer difference: " << (cptr2 - cptr1) << " elements" << endl;
+
+    return 0;
+}

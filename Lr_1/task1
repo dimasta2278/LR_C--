@@ -1,0 +1,31 @@
+#include <iostream>
+#include <cstdlib>
+using namespace std;
+
+// Функция возведения в степень (целые числа)
+int power(int x, int n) {
+    int result = 1;
+    for (int i = 0; i < n; i++) {
+        result *= x;   // последовательно умножаем x n раз
+    }
+    return result;
+}
+
+int main() {
+    system("chcp 65001 > nul");  // Установить UTF-8 в консول Windows
+    
+    // Часть 1: степени двойки
+    cout << "Степени числа 2:" << endl;
+    for (int i = 0; i < 10; i++) {
+        int k = power(2, i);
+        cout << "2^" << i << " = " << k << endl;
+    }
+
+    // Часть 2: степени любого основания
+    int base, exp;
+    cout << "\nВведите основание и степень: ";
+    cin >> base >> exp;
+    cout << base << "^" << exp << " = " << power(base, exp) << endl;
+
+    return 0;
+}
